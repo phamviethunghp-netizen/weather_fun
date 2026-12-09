@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☁️ Thời Tiết Xinh Xinh</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header vui vẻ -->
+        <header class="header">
+            <h1>🌈 Thời Tiết Xinh Xinh</h1>
+            <p class="subtitle">Hôm nay trời đẹp không ta? ✨</p>
+        </header>
+
+        <!-- Thanh tìm kiếm -->
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Nhập tên thành phố... (vd: Hà Nội)" autocomplete="off">
+            <button id="searchBtn">🔍 Tìm</button>
+            <button id="locateBtn" title="Dùng vị trí của tôi">📍</button>
+        </div>
+        <div id="suggestions" class="suggestions"></div>
+
+        <!-- Thẻ thời tiết chính -->
+        <main class="weather-card" id="weatherCard" style="display: none;">
+            <div class="weather-main">
+                <div class="city-name" id="cityName">--</div>
+                <div class="weather-icon" id="weatherIcon">☀️</div>
+                <div class="temperature" id="temperature">--°C</div>
+                <div class="description" id="description">--</div>
+            </div>
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-label">💧 Độ ẩm</span>
+                    <span class="detail-value" id="humidity">--%</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">💨 Gió</span>
+                    <span class="detail-value" id="wind">-- km/h</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">🌡️ Cảm giác</span>
+                    <span class="detail-value" id="feelsLike">--°C</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">☔ Mưa</span>
+                    <span class="detail-value" id="precipitation">-- mm</span>
+                </div>
+            </div>
+            <!-- Dự báo 7 ngày -->
+            <div class="forecast-section">
+                <h3>📅 7 ngày tới</h3>
+                <div class="forecast-grid" id="forecastGrid"></div>
+            </div>
+        </main>
+
+        <!-- Trạng thái lỗi / loading -->
+        <div id="statusMessage" class="status-message"></div>
+
+        <!-- Chat bubble -->
+        <div class="chat-container">
+            <button id="chatToggle" class="chat-toggle">💬</button>
+            <div id="chatWindow" class="chat-window" style="display: none;">
+                <div class="chat-header">
+                    <span>🤖 Bạn Thời Tiết</span>
+                    <button id="chatClose">✕</button>
+                </div>
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot-message">
+                        Chào bạn! 👋 Hỏi mình về thời tiết nhé!<br>
+                        Ví dụ: "Hà Nội hôm nay thế nào?" hoặc "Mai có mưa không?"
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Nhập câu hỏi...">
+                    <button id="chatSend">Gửi</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Made with 💖 | Dữ liệu từ Open-Meteo</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
